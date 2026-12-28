@@ -1,0 +1,1194 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belajar SholatMu</title>
+
+<style>
+:root {
+  --navy: #102a43;
+  --blue: #1769aa;
+  --blue2: #2688d8;
+  --light: #eaf4fc;
+  --yellow: #ffc247;
+  --white: #ffffff;
+  --text: #243b53;
+  --muted: #627d98;
+  --border: #dce8f2;
+  --bg: #f5f8fc;
+  --shadow: 0 8px 25px rgba(16,42,67,.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 15px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px rgba(0,0,0,.12);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--yellow);
+  letter-spacing: .5px;
+}
+
+.logo span {
+  color: white;
+}
+
+.header-link {
+  text-decoration: none;
+  color: white;
+  background: rgba(255,255,255,.12);
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.header-link:hover {
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #102a43, #1769aa, #2688d8);
+  color: white;
+  padding: 65px 8%;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,.07);
+}
+
+.hero::before {
+  width: 280px;
+  height: 280px;
+  right: 5%;
+  top: -100px;
+}
+
+.hero::after {
+  width: 180px;
+  height: 180px;
+  right: 25%;
+  bottom: -110px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 750px;
+}
+
+.hero-label {
+  display: inline-block;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 30px;
+  padding: 7px 15px;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: var(--yellow);
+}
+
+.hero p {
+  color: #e4f1fc;
+  max-width: 600px;
+  font-size: 16px;
+}
+
+.hero-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.hero-pill {
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 30px;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+/* CONTAINER */
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 40px auto;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  color: var(--navy);
+  font-size: 26px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.section-tag {
+  color: var(--blue);
+  background: var(--light);
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* CHAPTER CARDS */
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.chapter-card {
+  position: relative;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 23px;
+  cursor: pointer;
+  transition: .3s ease;
+  box-shadow: 0 3px 12px rgba(16,42,67,.025);
+}
+
+.chapter-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow);
+  border-color: var(--blue2);
+}
+
+.chapter-card::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  right: -35px;
+  bottom: -45px;
+  background: var(--light);
+  border-radius: 50%;
+  transition: .3s;
+}
+
+.chapter-card:hover::after {
+  transform: scale(1.5);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.chapter-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--light);
+  border-radius: 15px;
+  font-size: 28px;
+  transition: .3s;
+}
+
+.chapter-card:hover .chapter-icon {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.chapter-number {
+  color: var(--blue);
+  background: #edf5fc;
+  padding: 5px 11px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chapter-card h3 {
+  color: var(--navy);
+  font-size: 17px;
+  margin-bottom: 7px;
+  position: relative;
+  z-index: 1;
+}
+
+.chapter-card p {
+  color: var(--muted);
+  font-size: 13px;
+  position: relative;
+  z-index: 1;
+}
+
+.card-bottom {
+  margin-top: 18px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+
+/* QUOTE */
+
+.quote-card {
+  margin-top: 30px;
+  padding: 23px;
+  border-radius: 15px;
+  background: linear-gradient(110deg, #fff5d9, #fffaf0);
+  border: 1px solid #f5e4b7;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.quote-icon {
+  font-size: 34px;
+}
+
+.quote-card h3 {
+  color: var(--navy);
+  font-size: 16px;
+}
+
+.quote-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* LEARNING AREA */
+
+.learning-area {
+  display: none;
+  margin-top: 35px;
+  animation: appear .4s ease;
+}
+
+.learning-area.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chapter-heading {
+  background: linear-gradient(110deg, #102a43, #1769aa);
+  color: white;
+  border-radius: 16px;
+  padding: 26px;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.chapter-heading::after {
+  content: "🕌";
+  position: absolute;
+  right: 35px;
+  top: 10px;
+  font-size: 75px;
+  opacity: .13;
+}
+
+.chapter-heading h2 {
+  font-size: 25px;
+  margin-bottom: 5px;
+  position: relative;
+  z-index: 1;
+}
+
+.chapter-heading p {
+  color: #dceeff;
+  font-size: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.back-button {
+  display: inline-block;
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.12);
+  color: white;
+  padding: 9px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: .3s;
+}
+
+.back-button:hover {
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+/* TABS */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab-button {
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--navy);
+  padding: 11px 19px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: .25s;
+  font-size: 14px;
+}
+
+.tab-button:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+
+.tab-button.active {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+  box-shadow: 0 4px 12px rgba(23,105,170,.2);
+}
+
+/* CONTENT */
+
+.content-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(16,42,67,.035);
+  animation: appear .3s ease;
+}
+
+.content-title {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.content-title span {
+  font-size: 26px;
+}
+
+.content-card h2,
+.content-card h3 {
+  color: var(--navy);
+}
+
+.content-description {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.embed {
+  width: 100%;
+  height: 650px;
+  border: none;
+  border-radius: 10px;
+  background: #edf3f8;
+}
+
+.video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  border-radius: 12px;
+  background: #edf3f8;
+}
+
+.link-button {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  text-decoration: none;
+  padding: 10px 17px;
+  border-radius: 8px;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.link-button:hover {
+  background: var(--navy);
+  transform: translateY(-2px);
+}
+
+/* SUBTOPICS */
+
+.subtopic-layout {
+  display: grid;
+  grid-template-columns: 265px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.subtopic-list {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 15px;
+  box-shadow: 0 4px 15px rgba(16,42,67,.035);
+  max-height: 570px;
+  overflow-y: auto;
+}
+
+.subtopic-list h3 {
+  color: var(--navy);
+  padding: 7px;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.subtopic-button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: white;
+  padding: 11px;
+  margin-bottom: 5px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 13px;
+  transition: .2s;
+}
+
+.subtopic-button:hover {
+  background: var(--light);
+  color: var(--blue);
+}
+
+.subtopic-button.active {
+  background: var(--blue);
+  color: white;
+  font-weight: 700;
+}
+
+.subtopic-content {
+  min-width: 0;
+}
+
+.subtopic-label {
+  display: inline-block;
+  background: var(--light);
+  color: var(--blue);
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.empty-message {
+  background: #fff8e8;
+  border: 1px solid #f5e4b7;
+  padding: 20px;
+  border-radius: 10px;
+  color: var(--text);
+}
+
+.empty-message span {
+  font-size: 28px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 60px;
+  padding: 35px 20px;
+  text-align: center;
+  background: var(--navy);
+  color: white;
+}
+
+.footer-logo {
+  color: var(--yellow);
+  font-size: 23px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+footer p {
+  font-size: 13px;
+  color: #dceeff;
+  margin-top: 5px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+  .chapter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .subtopic-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .subtopic-list {
+    max-height: 280px;
+  }
+}
+
+@media(max-width: 550px) {
+  header {
+    padding: 13px 5%;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .hero {
+    padding: 45px 6%;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .container {
+    width: 92%;
+    margin: 30px auto;
+  }
+
+  .chapter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .content-card {
+    padding: 17px;
+  }
+
+  .embed {
+    height: 550px;
+  }
+
+  .chapter-heading::after {
+    right: 12px;
+    font-size: 55px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Sholat<span>Mu.</span></div>
+  <a href="index.html" class="header-link">🏠 Beranda</a>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">🌙 MEDIA PEMBELAJARAN ISLAMI</div>
+
+    <h1>
+      Yuk, Belajar Sholat<br>
+      Bersama <span>SholatMu!</span>
+    </h1>
+
+    <p>
+      Belajar sholat jadi lebih mudah dan menyenangkan.
+      Kenali gerakannya, pahami bacaannya, lalu uji
+      pemahamanmu melalui kuis dan permainan interaktif.
+    </p>
+
+    <div class="hero-bottom">
+      <div class="hero-pill">📖 Materi</div>
+      <div class="hero-pill">🎬 Video</div>
+      <div class="hero-pill">🧠 Kuis</div>
+      <div class="hero-pill">🎮 Game</div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <section id="chapterMenu">
+
+    <div class="section-heading">
+      <div>
+        <h2>📚 Jelajahi Materi</h2>
+        <p>Pilih bab yang ingin kamu pelajari hari ini.</p>
+      </div>
+      <div class="section-tag">6 BAB PEMBELAJARAN</div>
+    </div>
+
+    <div class="chapter-grid" id="chapterGrid"></div>
+
+    <div class="quote-card">
+      <div class="quote-icon">✨</div>
+      <div>
+        <h3>Belajar, Pahami, dan Praktikkan!</h3>
+        <p>
+          Jangan hanya menghafal. Pahami setiap gerakan dan
+          bacaan sholat agar ibadah semakin baik.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="learning-area" id="learningArea">
+
+    <div class="chapter-heading">
+      <h2 id="chapterTitle"></h2>
+      <p id="chapterDescription"></p>
+
+      <button class="back-button" onclick="backToMenu()">
+        ← Kembali ke Daftar Materi
+      </button>
+    </div>
+
+    <div class="tabs" id="tabMenu"></div>
+
+    <div id="chapterContent"></div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">SholatMu.</div>
+  <p>Perbaiki sholatmu maka Allah perbaiki hidupmu.</p>
+  <p>🕌 Pendidikan Agama Islam · 2026/2027</p>
+</footer>
+
+<script>
+
+// =====================================
+// DATA BAB PEMBELAJARAN
+// =====================================
+
+const chapters = [
+  {
+    title: "Pengertian dan Hukum Dasar Sholat",
+    description: "Memahami pengertian, kedudukan, dan hukum dasar sholat.",
+    icon: "🕌",
+    material: "https://www.canva.com/design/DAHdnUutZjM/uBOZpL8Orerkkc_ths_H9w/view?embed",
+    onlyMaterial: true
+  },
+  {
+    title: "Syarat Sah Sholat",
+    description: "Mengenal hal-hal yang harus dipenuhi agar sholat sah.",
+    icon: "☑️",
+    material: "https://www.canva.com/design/DAHdneDx89s/yBrTzzurNAK9lUFBvyOVjg/view?embed",
+    video: "https://www.youtube.com/embed/lIWToEZW5RI",
+    quiz: "https://docs.google.com/forms/d/e/1FAIpQLScM4v4h2-yrH5BWF5CjbaO1XzQkh7gL10yaxRfIe7xJuSC4dw/viewform?embedded=true",
+    game: "https://share.gemini.google/EVoGyfK9sE25"
+  },
+  {
+    title: "Rukun Sholat",
+    description: "Mengenal rukun-rukun yang harus dilaksanakan dalam sholat.",
+    icon: "📿",
+    material: "https://www.canva.com/design/DAHdnbM8KwE/VAhS-XM8hTgmVD-zFTJxQA/view?embed",
+    video: "https://www.youtube.com/embed/guQFeeg3GkM",
+    quiz: "https://docs.google.com/forms/d/e/1FAIpQLScXDje5eT9voecRJpKagdixqDDRkzlfyB6d31JwIEI9fRM_Kg/viewform?embedded=true",
+    game: "https://share.gemini.google/UlXHaFQAmXbm"
+  },
+  {
+    title: "Tata Cara Sholat",
+    description: "Mempelajari urutan gerakan dan pelaksanaan sholat.",
+    icon: "🤲",
+    material: "https://www.canva.com/design/DAHdnVflEos/MoDlwULAYvVCN3-JON84ew/view?embed",
+    quiz: "https://docs.google.com/forms/d/e/1FAIpQLSdMT8Ld4uM4BDyY-mC0eu-F4c0rZ_RSYyrc2dvp63p0GjsV8Q/viewform?embedded=true",
+    game: "https://share.gemini.google/E1QHI519RvVB"
+  },
+  {
+    title: "Bacaan Sholat",
+    description: "Mempelajari bacaan-bacaan yang terdapat dalam sholat.",
+    icon: "📖",
+    material: "https://www.canva.com/design/DAHdnv9BefU/6oN1So5VJQK5qrB_4BhJDA/view?embed",
+    quiz: "https://docs.google.com/forms/d/e/1FAIpQLSdgTiWUqziUDVST8T7mRkzvOGbUjM6CzLy58JY7vn_t2vtK6A/viewform?embedded=true",
+    game: "https://www.canva.com/design/DAHdnbStDCg/3_Ljz_dkNh2Rpf-XtoO-1w/view?embed"
+  },
+  {
+    title: "Pembatal Sholat",
+    description: "Mengenali hal-hal yang dapat membatalkan sholat.",
+    icon: "⚠️",
+    material: "https://www.canva.com/design/DAHdn7pxak0/QJZAQioB5zdldt3reTzzhw/view?embed",
+    video: "https://www.youtube.com/embed/xBLQkb6TOJs",
+    quiz: "https://docs.google.com/forms/d/e/1FAIpQLSe3SM6H_EvGeZSd0nD67Obl5xv1Z0G_suuTvs7mUKayq1uD5Q/viewform?embedded=true",
+    game: "https://www.canva.com/design/DAHdnG_krOo/hmfVXhXUIlMa4m3qyOnZQg/view?embed"
+  }
+];
+
+
+// =====================================
+// 13 SUBMATERI TATA CARA SHOLAT
+// =====================================
+
+const tataCara = [
+  { title: "Niat", video: "" },
+  { title: "Berdiri bagi yang Mampu", video: "https://www.youtube.com/embed/SJyU2a898hw" },
+  { title: "Takbiratul Ihram", video: "https://www.youtube.com/embed/qQkUm5zckyc" },
+  { title: "Membaca Surah Al-Fatihah", video: "" },
+  { title: "Rukuk", video: "https://www.youtube.com/embed/HKqRJ0fsEKg" },
+  { title: "I'tidal", video: "https://www.youtube.com/embed/auMVOuKyKFY" },
+  { title: "Sujud", video: "https://www.youtube.com/embed/UX17a32vtaM" },
+  { title: "Duduk di antara Dua Sujud", video: "https://www.youtube.com/embed/CeKlKNxptGc" },
+  { title: "Duduk Tasyahud Akhir", video: "https://www.youtube.com/embed/96FN9jY7NJ4" },
+  { title: "Membaca Tasyahud Akhir", video: "" },
+  { title: "Membaca Selawat Nabi", video: "" },
+  { title: "Salam Pertama", video: "https://www.youtube.com/embed/ruqoJReGKd0" },
+  { title: "Tertib", video: "" }
+];
+
+
+// =====================================
+// 9 SUBMATERI BACAAN SHOLAT
+// =====================================
+
+const bacaan = [
+  { title: "Doa Iftitah", video: "https://www.youtube.com/embed/KNrUGdvLEQk" },
+  { title: "Surah Al-Fatihah", video: "https://www.youtube.com/embed/NIZwpxREgio" },
+  { title: "Surah Pendek", video: "https://www.youtube.com/embed/owMfFrxcLr8" },
+  { title: "Bacaan Rukuk", video: "https://www.youtube.com/embed/L-a0Wf5mb4w" },
+  { title: "Bacaan I'tidal", video: "https://www.youtube.com/embed/SgzpHuc8srQ" },
+  { title: "Bacaan Sujud", video: "https://www.youtube.com/embed/PkDNs6KiP10" },
+  { title: "Doa di antara Dua Sujud", video: "https://www.youtube.com/embed/cFlsCiOB1jA" },
+  { title: "Bacaan Tasyahud Awal", video: "https://www.youtube.com/embed/SK8A21mecYU" },
+  { title: "Bacaan Tasyahud Akhir", video: "https://www.youtube.com/embed/xxYEVEZBRGI" }
+];
+
+
+// =====================================
+// VARIABEL HALAMAN
+// =====================================
+
+let currentChapter = 0;
+let currentTab = "materi";
+let currentSubtopic = 0;
+
+
+// =====================================
+// MENAMPILKAN KARTU BAB
+// =====================================
+
+function renderChapters() {
+  const grid = document.getElementById("chapterGrid");
+
+  grid.innerHTML = chapters.map((chapter, index) => `
+    <div class="chapter-card" onclick="openChapter(${index})">
+
+      <div class="card-top">
+        <div class="chapter-icon">${chapter.icon}</div>
+        <span class="chapter-number">BAB ${index + 1}</span>
+      </div>
+
+      <h3>${chapter.title}</h3>
+      <p>${chapter.description}</p>
+
+      <div class="card-bottom">
+        Mulai belajar <span>→</span>
+      </div>
+
+    </div>
+  `).join("");
+}
+
+
+// =====================================
+// MEMBUKA BAB
+// =====================================
+
+function openChapter(index) {
+  currentChapter = index;
+  currentTab = "materi";
+  currentSubtopic = 0;
+
+  const data = chapters[index];
+
+  document.getElementById("chapterMenu").style.display = "none";
+  document.getElementById("learningArea").classList.add("active");
+
+  document.getElementById("chapterTitle").textContent =
+    data.icon + " " + data.title;
+
+  document.getElementById("chapterDescription").textContent =
+    data.description;
+
+  renderTabs();
+  renderContent();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+
+// =====================================
+// KEMBALI KE MENU
+// =====================================
+
+function backToMenu() {
+  document.getElementById("chapterMenu").style.display = "block";
+  document.getElementById("learningArea").classList.remove("active");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+
+// =====================================
+// MENAMPILKAN TAB
+// =====================================
+
+function renderTabs() {
+  const data = chapters[currentChapter];
+  const tabMenu = document.getElementById("tabMenu");
+
+  if (data.onlyMaterial) {
+    tabMenu.innerHTML = "";
+    return;
+  }
+
+  const tabs = [
+    { id: "materi", label: "📖 Materi" },
+    { id: "video", label: "🎬 Video" },
+    { id: "kuis", label: "🧠 Kuis" },
+    { id: "game", label: "🎮 Game" }
+  ];
+
+  tabMenu.innerHTML = tabs.map(tab => `
+    <button
+      class="tab-button ${currentTab === tab.id ? "active" : ""}"
+      onclick="changeTab('${tab.id}')">
+      ${tab.label}
+    </button>
+  `).join("");
+}
+
+
+// =====================================
+// MENGGANTI TAB
+// =====================================
+
+function changeTab(tab) {
+  currentTab = tab;
+  currentSubtopic = 0;
+
+  renderTabs();
+  renderContent();
+}
+
+
+// =====================================
+// MENAMPILKAN KONTEN
+// =====================================
+
+function renderContent() {
+  const data = chapters[currentChapter];
+  const container = document.getElementById("chapterContent");
+
+  if (currentTab === "materi") {
+    container.innerHTML = `
+      <div class="content-card">
+
+        <div class="content-title">
+          <span>📚</span>
+          <h2>Materi Pembelajaran</h2>
+        </div>
+
+        <p class="content-description">
+          Pelajari materi berikut dengan seksama.
+          Selamat belajar! ✨
+        </p>
+
+        <iframe class="embed"
+          src="${data.material}"
+          allowfullscreen>
+        </iframe>
+
+        <a class="link-button"
+          href="${data.material.replace("?embed", "")}"
+          target="_blank">
+          ↗ Buka Materi di Tab Baru
+        </a>
+
+      </div>
+    `;
+    return;
+  }
+
+  if (currentTab === "video") {
+    if (currentChapter === 3) {
+      renderSubtopics(tataCara);
+      return;
+    }
+
+    if (currentChapter === 4) {
+      renderSubtopics(bacaan);
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="content-card">
+
+        <div class="content-title">
+          <span>🎬</span>
+          <h2>Video Pembelajaran</h2>
+        </div>
+
+        <p class="content-description">
+          Yuk, simak video berikut agar lebih memahami materi!
+        </p>
+
+        <iframe class="video-frame"
+          src="${data.video}"
+          allowfullscreen>
+        </iframe>
+
+      </div>
+    `;
+    return;
+  }
+
+  if (currentTab === "kuis") {
+    container.innerHTML = `
+      <div class="content-card">
+
+        <div class="content-title">
+          <span>🧠</span>
+          <h2>Uji Pemahamanmu!</h2>
+        </div>
+
+        <p class="content-description">
+          Sudah mempelajari materinya? Sekarang saatnya
+          menguji pemahamanmu melalui kuis berikut. Semangat! 💪
+        </p>
+
+        <iframe class="embed"
+          src="${data.quiz}"
+          allowfullscreen>
+        </iframe>
+
+        <a class="link-button"
+          href="${data.quiz.replace("?embedded=true", "")}"
+          target="_blank">
+          ↗ Buka Kuis di Tab Baru
+        </a>
+
+      </div>
+    `;
+    return;
+  }
+
+  if (currentTab === "game") {
+    container.innerHTML = `
+      <div class="content-card">
+
+        <div class="content-title">
+          <span>🎮</span>
+          <h2>Waktunya Bermain!</h2>
+        </div>
+
+        <p class="content-description">
+          Belajar tidak harus membosankan.
+          Yuk, asah pengetahuanmu melalui permainan interaktif ini! 🌟
+        </p>
+
+        <iframe class="embed"
+          src="${data.game}"
+          allowfullscreen>
+        </iframe>
+
+        <a class="link-button"
+          href="${data.game}"
+          target="_blank">
+          ↗ Buka Game di Tab Baru
+        </a>
+
+      </div>
+    `;
+    return;
+  }
+}
+
+
+// =====================================
+// MENAMPILKAN SUBMATERI
+// =====================================
+
+function renderSubtopics(list) {
+  const container = document.getElementById("chapterContent");
+  const selected = list[currentSubtopic];
+
+  container.innerHTML = `
+    <div class="subtopic-layout">
+
+      <div class="subtopic-list">
+        <h3>📑 Daftar Submateri</h3>
+
+        ${list.map((item, index) => `
+          <button
+            class="subtopic-button ${index === currentSubtopic ? "active" : ""}"
+            onclick="selectSubtopic(${index})">
+
+            ${index + 1}. ${item.title}
+
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="subtopic-content">
+
+        <div class="content-card">
+
+          <div class="subtopic-label">
+            SUBMATERI ${currentSubtopic + 1} / ${list.length}
+          </div>
+
+          <div class="content-title">
+            <span>${currentChapter === 3 ? "🤲" : "📖"}</span>
+            <h2>${selected.title}</h2>
+          </div>
+
+          ${
+            selected.video
+            ? `
+              <p class="content-description">
+                Simak video berikut untuk memahami materi ini. 🎬
+              </p>
+
+              <iframe class="video-frame"
+                src="${selected.video}"
+                allowfullscreen>
+              </iframe>
+            `
+            : `
+              <div class="empty-message">
+                <span>📚</span>
+                <strong>Materi subbab</strong>
+                <p>
+                  Video untuk submateri ini belum tersedia.
+                  Silakan pelajari penjelasannya melalui materi utama.
+                </p>
+              </div>
+            `
+          }
+
+        </div>
+
+      </div>
+
+    </div>
+  `;
+}
+
+
+// =====================================
+// MEMILIH SUBMATERI
+// =====================================
+
+function selectSubtopic(index) {
+  currentSubtopic = index;
+
+  if (currentChapter === 3) {
+    renderSubtopics(tataCara);
+  }
+
+  if (currentChapter === 4) {
+    renderSubtopics(bacaan);
+  }
+}
+
+
+// =====================================
+// JALANKAN WEBSITE
+// =====================================
+
+renderChapters();
+
+</script>
+
+</body>
+</html>
